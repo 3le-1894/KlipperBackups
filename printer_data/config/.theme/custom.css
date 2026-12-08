@@ -1,0 +1,135 @@
+/* ARTEMIS palette for Mainsail 2.19. */
+@font-face {
+    font-family: Inter;
+    src: url("InterVariable.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+.v-application:has(#page-container .status-panel) {
+    --artemis-dashboard-font: Inter, Roboto, sans-serif;
+    font-family: var(--artemis-dashboard-font);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Vuetify sets its own font on typography utility classes. */
+.v-application:has(#page-container .status-panel) :is(
+    .text-h6, .text-subtitle-1, .text-subtitle-2, .text-body-1,
+    .text-body-2, .text-button, .text-caption, .text-overline
+) {
+    font-family: var(--artemis-dashboard-font) !important;
+}
+
+.v-application:has(#page-container .status-panel) .topbar .v-toolbar__title,
+.v-application:has(#page-container .status-panel) .panel-toolbar .v-toolbar__title {
+    font-weight: 600;
+}
+
+.v-application:has(#page-container .status-panel) :is(
+    .consoleTableRow, .gcode-command-field, .gcode-command-field input
+) {
+    font-family: "Roboto Mono", monospace;
+}
+
+.v-application.theme--dark {
+    --artemis-canvas: #0d1513;
+    --artemis-surface: #17221f;
+    --artemis-chrome: #111c19;
+    --artemis-border: #344a41;
+    --artemis-jade: #28694f;
+    --artemis-accent: #93d6b5;
+    --artemis-selection: #223f34;
+    --artemis-wash: #173129;
+}
+
+.v-application.theme--light {
+    --artemis-canvas: #edf4f0;
+    --artemis-surface: #fdfefc;
+    --artemis-chrome: #f6faf7;
+    --artemis-border: #bfcfc6;
+    --artemis-jade: #28694f;
+    --artemis-accent: #205c45;
+    --artemis-selection: #d9ece2;
+    --artemis-wash: #deede5;
+}
+
+.v-application {
+    --v-primary-base: var(--artemis-jade) !important;
+    --color-primary: var(--artemis-jade) !important;
+}
+
+.v-application #content {
+    background-color: var(--artemis-canvas);
+    background-image: radial-gradient(ellipse at 100% 0%, var(--artemis-wash), transparent 55%);
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.v-application.theme--light #content {
+    background-blend-mode: screen;
+}
+
+.v-application.theme--dark #content:has(.status-panel) {
+    background-blend-mode: screen;
+}
+
+.v-application header.topbar.v-app-bar,
+.v-application .v-navigation-drawer {
+    background-color: var(--artemis-chrome);
+}
+
+.v-application header.topbar.v-app-bar {
+    box-shadow: inset 0 -1px var(--artemis-border);
+}
+
+.v-application .v-navigation-drawer .v-navigation-drawer__image {
+    opacity: 0.78;
+}
+
+.v-application.theme--light .v-navigation-drawer .v-navigation-drawer__image {
+    opacity: 0.15;
+}
+
+.v-application .v-navigation-drawer .v-list-item.active-nav-item {
+    border-right-color: var(--artemis-accent);
+    background-color: var(--artemis-selection);
+}
+
+.v-application .v-navigation-drawer .active-nav-item::before {
+    opacity: 0;
+}
+
+.v-application .v-navigation-drawer .active-nav-item .v-icon {
+    color: var(--artemis-accent);
+}
+
+.v-application #page-container .v-card.panel {
+    background-color: var(--artemis-surface);
+    box-shadow: inset 0 0 0 1px var(--artemis-border), 0 10px 20px #09110d16;
+}
+
+.v-application.theme--dark #page-container .v-card.panel {
+    background-color: color-mix(in srgb, var(--artemis-surface) 94%, transparent);
+}
+
+.v-application.theme--dark #page-container:has(.status-panel) .v-card.panel {
+    background-color: color-mix(in srgb, var(--artemis-surface) 86%, transparent);
+}
+
+.v-application #page-container .panel-toolbar {
+    box-shadow: inset 0 -1px var(--artemis-border);
+}
+
+.v-application .primary--text {
+    color: var(--artemis-accent) !important;
+    caret-color: var(--artemis-accent) !important;
+}
+
+.v-application .v-btn:focus-visible,
+.v-application .v-list-item:focus-visible {
+    outline: 2px solid var(--artemis-accent);
+    outline-offset: -3px;
+}
